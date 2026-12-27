@@ -11,7 +11,7 @@ describe('where a picture lives', () => {
 		assert.equal(groupOf('static/img/logo.svg'), 'site');
 		assert.equal(groupOf('assets/img/hero.webp'), 'hero');
 		assert.equal(groupOf('content/blog/out-the-shadow/index.md'), null);
-		assert.equal(groupOf('static/css/main.css'), null);
+		assert.equal(groupOf('themes/trotter/static/css/main.css'), null);
 		assert.equal(groupOf('static/img/deeper/a.png'), null);
 		assert.equal(groupOf('layouts/x.png'), null);
 	});
@@ -46,8 +46,8 @@ describe('the library', () => {
 		{ path: 'content/blog/other/index.md', text: '![a](lonely.webp)' },
 		{ path: 'content/contact.fr.md', text: '<img src="/img/contact-chill.gif">' },
 		{ path: 'content/contact.md', text: '<img src="/img/contact-chill.gif">' },
-		{ path: 'layouts/partials/footer.html', text: '<img src="/img/logo.svg">' },
-		{ path: 'static/css/main.css', text: 'background: url(/img/logo.svg)' }
+		{ path: 'themes/trotter/layouts/partials/footer.html', text: '<img src="/img/logo.svg">' },
+		{ path: 'themes/trotter/static/css/main.css', text: 'background: url(/img/logo.svg)' }
 	];
 	const lib = buildLibrary(images, texts, names);
 	const get = (p: string) => lib.find((e) => e.path === p)!;
@@ -91,8 +91,8 @@ describe('naming what refers to a picture', () => {
 	test('pages, partials and the rest read as people would say them', () => {
 		assert.deepEqual(describeFile('content/about.it.md'), { label: 'About page', href: '/pages/about' });
 		assert.equal(describeFile('content/privacy-policy.md').label, 'Privacy policy page');
-		assert.equal(describeFile('layouts/partials/footer.html').label, 'Footer (every page)');
-		assert.equal(describeFile('layouts/index.html').label, 'Homepage');
+		assert.equal(describeFile('themes/trotter/layouts/partials/footer.html').label, 'Footer (every page)');
+		assert.equal(describeFile('themes/trotter/layouts/index.html').label, 'Homepage');
 		assert.equal(describeFile('hugo.toml').label, 'Site settings');
 	});
 });

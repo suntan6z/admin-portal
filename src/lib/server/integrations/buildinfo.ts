@@ -3,7 +3,7 @@ import { store } from '../store/kv.ts';
 
 /**
  * Reads the content inventory the live site publishes at /en/build-info.json
- * (see layouts/index.buildinfo.json) to answer "has what I pushed actually gone
+ * (see themes/trotter/layouts/index.buildinfo.json) to answer "has what I pushed actually gone
  * live?".
  *
  * StaticHost exposes no build API, and a git SHA is not usable here — .GitInfo

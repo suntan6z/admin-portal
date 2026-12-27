@@ -2,7 +2,7 @@
  * Client-side image preparation.
  *
  * The site makes its own smaller copies (srcset in
- * layouts/_default/_markup/render-image.html, card thumbnails, the gallery
+ * themes/trotter/layouts/_default/_markup/render-image.html, card thumbnails, the gallery
  * strip), but it still links the committed file as the largest size, and every
  * StaticHost build re-processes every image from scratch — so what is committed
  * here sets both the heaviest download and the build time. Keep it small.
@@ -107,7 +107,7 @@ export async function prepareImage(file: File, taken: string[] = []): Promise<Pr
 }
 
 /**
- * The homepage photo, in both encodings layouts/index.html reads: WebP for
+ * The homepage photo, in both encodings themes/trotter/layouts/index.html reads: WebP for
  * the page, JPEG for link previews and browsers without WebP. Encoded here
  * from one decode, so both are the same pixels.
  */

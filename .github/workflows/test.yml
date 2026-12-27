@@ -28,7 +28,9 @@ jobs:
             rm -rf site/themes/trotter
             # personal-site still uses the theme commit from before the public Trotter rename.
             git clone https://github.com/suntan6z/trotter.git site/themes/trotter
-            git -C site/themes/trotter checkout --detach 66bf2fb8a3089c3e1a09794971c603dcbf755176
+            # That pin is not on trotter main, so a default clone cannot check it out.
+            git -C site/themes/trotter fetch --depth 1 origin 66bf2fb8a3089c3e1a09794971c603dcbf755176
+            git -C site/themes/trotter checkout --detach FETCH_HEAD
           fi
       - uses: actions/setup-node@v7
         with:

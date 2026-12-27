@@ -229,7 +229,7 @@ export const actions: Actions = {
 
 	/**
 	 * The homepage photo. The browser sends it twice — WebP for the page, JPEG for
-	 * social previews and old browsers, as layouts/index.html expects — and both
+	 * social previews and old browsers, as themes/trotter/layouts/index.html expects — and both
 	 * land in one commit so the two can never show different people.
 	 */
 	saveHero: async ({ request }) => {

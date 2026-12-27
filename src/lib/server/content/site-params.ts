@@ -17,7 +17,7 @@ import { LANGS, type Lang } from '../langs.ts';
  */
 
 /**
- * In footer order. The keys are duplicated in layouts/partials/footer.html
+ * In footer order. The keys are duplicated in themes/trotter/layouts/partials/footer.html
  * (lowercased there, as Hugo reads them) and must exist in hugo.toml [params].
  */
 export const SOCIALS = [

@@ -110,7 +110,7 @@ describe('drift detection', () => {
 
 	test('a key empty in every language is deliberate, not drift', () => {
 		// hero_intro2 is an optional second intro paragraph, empty everywhere, and
-		// layouts/index.html guards it with `{{ with i18n "hero_intro2" }}`.
+		// themes/trotter/layouts/index.html guards it with `{{ with i18n "hero_intro2" }}`.
 		const f = files();
 		for (const l of LANGS) assert.equal((f[l].get('hero_intro2') ?? '').trim(), '');
 		assert.deepEqual(checkDrift(f).empty, []);

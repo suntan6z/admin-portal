@@ -461,7 +461,7 @@
 	const isErasmus = $derived(post.category === 'Erasmus+');
 	const t = $derived(post.translations[tab]);
 
-	// Mirrors layouts/blog/single.html: the partner strip needs these fields.
+	// Mirrors themes/trotter/layouts/blog/single.html: the partner strip needs these fields.
 	const missingPartner = $derived(isErasmus && (!post.partner_name || !post.partner_url));
 </script>
 

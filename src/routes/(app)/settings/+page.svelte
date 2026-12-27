@@ -107,13 +107,13 @@
 
 	const connections = $derived([
 		{ name: 'Where your work is saved', on: data.mode === 'github', onText: 'GitHub, one saved version per change', offText: 'This computer only: changes edit the local copy', how: '' },
-		{ name: 'Bing', on: data.integrations.bing, onText: 'Search numbers from Bing', offText: 'Not connected', how: 'Create an API key in Bing Webmaster Tools (Settings → API Access), add it to admin/.env as BING_API_KEY, then run ./scripts/create-container.sh.' },
-		{ name: 'Google', on: data.integrations.google, onText: 'Search numbers and “is it indexed?” from Google', offText: 'Not connected', how: 'Needs GSC_SERVICE_ACCOUNT_B64 and GSC_SITE_URL in admin/.env; the steps are on the Google & Bing screen.' },
-		{ name: 'Telling search engines about new pages', on: data.integrations.indexNow, onText: data.integrations.indexNowQueued > 0 ? `${data.integrations.indexNowQueued} page${data.integrations.indexNowQueued === 1 ? '' : 's'} waiting to be announced` : 'On', offText: 'Off', how: 'Set INDEXNOW_KEY in admin/.env (see admin/DEPLOY.md).' },
-		{ name: 'Sending email', on: data.integrations.resend, onText: 'Newsletter and subscriber list', offText: 'Not connected', how: 'Add RESEND_API_KEY to admin/.env, then run ./scripts/create-container.sh.' },
-		{ name: 'Visitor numbers', on: data.integrations.litlyx, onText: 'Pages, sources, countries and devices', offText: 'Not connected', how: 'Create a shareable link in Litlyx, add its id to admin/.env as LITLYX_TOKEN, then run ./scripts/create-container.sh.' },
-		{ name: 'Page speed', on: data.integrations.pagespeedKey, onText: 'With a key: higher daily allowance', offText: 'Works, with a small daily allowance', how: 'Add PAGESPEED_API_KEY to admin/.env to raise the allowance.' },
-		{ name: 'Health check emails', on: data.integrations.alerts, onText: 'You are emailed when something goes wrong', offText: 'Off: problems only show on the home screen', how: 'Set ALERT_EMAIL in admin/.env.' },
+		{ name: 'Bing', on: data.integrations.bing, onText: 'Search numbers from Bing', offText: 'Not connected', how: 'Create an API key in Bing Webmaster Tools (Settings → API Access), add it to .env as BING_API_KEY, then run ./scripts/create-container.sh.' },
+		{ name: 'Google', on: data.integrations.google, onText: 'Search numbers and “is it indexed?” from Google', offText: 'Not connected', how: 'Needs GSC_SERVICE_ACCOUNT_B64 and GSC_SITE_URL in .env; the steps are on the Google & Bing screen.' },
+		{ name: 'Telling search engines about new pages', on: data.integrations.indexNow, onText: data.integrations.indexNowQueued > 0 ? `${data.integrations.indexNowQueued} page${data.integrations.indexNowQueued === 1 ? '' : 's'} waiting to be announced` : 'On', offText: 'Off', how: 'Set INDEXNOW_KEY in .env (see DEPLOY.md).' },
+		{ name: 'Sending email', on: data.integrations.resend, onText: 'Newsletter and subscriber list', offText: 'Not connected', how: 'Add RESEND_API_KEY to .env, then run ./scripts/create-container.sh.' },
+		{ name: 'Visitor numbers', on: data.integrations.litlyx, onText: 'Pages, sources, countries and devices', offText: 'Not connected', how: 'Create a shareable link in Litlyx, add its id to .env as LITLYX_TOKEN, then run ./scripts/create-container.sh.' },
+		{ name: 'Page speed', on: data.integrations.pagespeedKey, onText: 'With a key: higher daily allowance', offText: 'Works, with a small daily allowance', how: 'Add PAGESPEED_API_KEY to .env to raise the allowance.' },
+		{ name: 'Health check emails', on: data.integrations.alerts, onText: 'You are emailed when something goes wrong', offText: 'Off: problems only show on the home screen', how: 'Set ALERT_EMAIL in .env.' },
 		{
 			name: 'Machine translation (DeepL)',
 			on: data.integrations.deepl,
@@ -121,7 +121,7 @@
 				? `${data.integrations.deeplUsage.used.toLocaleString('en-GB')} of ${data.integrations.deeplUsage.limit.toLocaleString('en-GB')} characters used this month`
 				: 'On',
 			offText: 'Not connected',
-			how: 'Add DEEPL_API_KEY to admin/.env, then run ./scripts/create-container.sh.'
+			how: 'Add DEEPL_API_KEY to .env, then run ./scripts/create-container.sh.'
 		}
 	]);
 </script>

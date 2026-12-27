@@ -24,7 +24,7 @@ export interface GalleryPhoto {
 	alt_text: string;
 }
 
-/** The photo key used by layouts/index.html to look up an override. */
+/** The photo key used by themes/trotter/layouts/index.html to look up an override. */
 export const photoKey = (city: string, filename: string) => `/gallery/${city}/${filename}`;
 
 const jsonString = (v: string) => JSON.stringify(v);
@@ -91,7 +91,7 @@ export function slugifyCity(name: string): string {
 
 /**
  * Display order comes from the numeric prefix of each filename
- * (layouts/index.html sorts on it), so reordering means renumbering.
+ * (themes/trotter/layouts/index.html sorts on it), so reordering means renumbering.
  * Returns the renames needed to make `ordered` the on-disk order.
  */
 export function renumber(
@@ -118,7 +118,7 @@ export function nextNumbers(existing: string[], count: number): number[] {
  *
  * The stubs are byte-identical across languages: photos and the data files are
  * language-neutral. They must nonetheless exist per language, because
- * layouts/index.html resolves each city through the *current* language's site.
+ * themes/trotter/layouts/index.html resolves each city through the *current* language's site.
  */
 export function cityStub(name: string): string {
 	return `---\ntitle: ${JSON.stringify(name)}\nbuild:\n  render: never\n  list: never\n---\n`;

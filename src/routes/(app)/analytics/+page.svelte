@@ -42,8 +42,8 @@
 		<details><summary>How to connect</summary>
 		<ol>
 			<li>Open <a href="https://www.bing.com/webmasters/" target="_blank" rel="noreferrer">Bing Webmaster Tools</a> → Settings → API Access → API Key.</li>
-			<li>Add it to <code>admin/.env</code> as <code>BING_API_KEY=…</code>.</li>
-			<li>Run <code>cd admin && ./scripts/create-container.sh</code> to push it to the container.</li>
+			<li>Add it to <code>.env</code> as <code>BING_API_KEY=…</code>.</li>
+			<li>Run <code>./scripts/create-container.sh</code> to push it to the container.</li>
 		</ol>
 		<p class="note">
 			The key is account-scoped, and <code>{data.siteUrl}</code> must already be verified under
@@ -241,8 +241,8 @@
 		<ol>
 			<li>In <a href="https://console.cloud.google.com/" target="_blank" rel="noreferrer">Google Cloud Console</a>, create a project, enable the <strong>Google Search Console API</strong>, then create a <strong>service account</strong> and download a JSON key for it.</li>
 			<li>In <a href="https://search.google.com/search-console/users" target="_blank" rel="noreferrer">Search Console → Settings → Users and permissions</a>, add the service account’s email address as a user (Restricted is enough: it only reads).</li>
-			<li>Put the key into <code>admin/.env</code> as <code>GSC_SERVICE_ACCOUNT_B64=…</code> (<code>base64 -i key.json | tr -d '\n'</code>) and the property as <code>GSC_SITE_URL=…</code>, exactly as Search Console lists it: <code>sc-domain:loconsole.eu</code> or <code>{data.siteUrl}/</code>.</li>
-			<li>Run <code>cd admin && ./scripts/create-container.sh</code>.</li>
+			<li>Put the key into <code>.env</code> as <code>GSC_SERVICE_ACCOUNT_B64=…</code> (<code>base64 -i key.json | tr -d '\n'</code>) and the property as <code>GSC_SITE_URL=…</code>, exactly as Search Console lists it: <code>sc-domain:loconsole.eu</code> or <code>{data.siteUrl}/</code>.</li>
+			<li>Run <code>./scripts/create-container.sh</code>.</li>
 		</ol>
 		<p class="note">The key can only read search numbers; it cannot change anything in Search Console.</p>
 		</details>

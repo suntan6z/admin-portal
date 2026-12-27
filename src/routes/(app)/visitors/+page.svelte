@@ -88,8 +88,8 @@
 				In the dashboard at <a href={data.litlyxHost} target="_blank" rel="noreferrer">{data.litlyxHost.replace(/^https?:\/\//, '')}</a>,
 				open <strong>Shareable links</strong> and create one for all domains. A password is optional.
 			</li>
-			<li>Copy the link’s id — the part after <code>/shared/</code> — into <code>admin/.env</code> as <code>LITLYX_TOKEN=…</code>, and the password, if you set one, as <code>LITLYX_SHARE_PASSWORD=…</code>.</li>
-			<li>Run <code>cd admin && ./scripts/create-container.sh</code>.</li>
+			<li>Copy the link’s id — the part after <code>/shared/</code> — into <code>.env</code> as <code>LITLYX_TOKEN=…</code>, and the password, if you set one, as <code>LITLYX_SHARE_PASSWORD=…</code>.</li>
+			<li>Run <code>./scripts/create-container.sh</code>.</li>
 		</ol>
 		<p class="note">A shareable link can only read numbers: it cannot change anything in Litlyx.</p>
 		</details>

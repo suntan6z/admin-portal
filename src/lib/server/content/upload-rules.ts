@@ -49,7 +49,7 @@ export function uploadProblem(name: string, bytes: Uint8Array): string | null {
 
 /**
  * Where a save may write. Everything the portal edits lives under these; the
- * rest of the repository (layouts/, admin/, functions/, .github/, scripts/) is
+ * rest of the repository (layouts/, themes/trotter/, functions/, .github/, scripts/) is
  * code, and no content save has a reason to touch it.
  */
 const WRITABLE_DIRS = ['content/', 'data/', 'i18n/', 'static/', 'assets/'];

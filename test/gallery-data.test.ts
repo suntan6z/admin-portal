@@ -102,7 +102,7 @@ describe('ordering', () => {
 });
 
 describe('keys and slugs', () => {
-	test('photo keys match the form layouts/index.html looks up', () => {
+	test('photo keys match the form themes/trotter/layouts/index.html looks up', () => {
 		assert.equal(photoKey('paris', '1.jpg'), '/gallery/paris/1.jpg');
 		// Every existing entry must be reachable by that construction.
 		const photos = parsePhotos(read('data/gallery_photos.json'));

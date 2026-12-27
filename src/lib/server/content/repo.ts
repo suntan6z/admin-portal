@@ -239,18 +239,20 @@ class GitHubRepo implements Repo {
 				r.tree.filter((e) => e.type === 'blob' && e.sha).map((e) => [e.path, { sha: e.sha as string, repo: github.repo }])
 			);
 			// Theme files live in a submodule, so the site tree only has a gitlink.
+			// Until that gitlink is on personal-site, read the pin the site still uses.
+			// That commit is not on trotter main: public Trotter dropped the newsletter,
+			// contact form, and partner layouts.
 			const theme = r.tree.find((e) => e.path === 'themes/trotter' && e.type === 'commit' && e.sha);
-			if (theme?.sha) {
-				const nested = await gh<{ tree: TreeEntry[]; truncated: boolean }>(
-					'GET',
-					`https://api.github.com/repos/${github.owner}/${github.themeRepo}/git/trees/${theme.sha}?recursive=1`
-				);
-				if (nested.truncated) {
-					throw new Error('theme git tree response was truncated');
-				}
-				for (const e of nested.tree) {
-					if (e.type === 'blob' && e.sha) files.set(`themes/trotter/${e.path}`, { sha: e.sha, repo: github.themeRepo });
-				}
+			const themeSha = theme?.sha ?? '66bf2fb8a3089c3e1a09794971c603dcbf755176';
+			const nested = await gh<{ tree: TreeEntry[]; truncated: boolean }>(
+				'GET',
+				`https://api.github.com/repos/${github.owner}/${github.themeRepo}/git/trees/${themeSha}?recursive=1`
+			);
+			if (nested.truncated) {
+				throw new Error('theme git tree response was truncated');
+			}
+			for (const e of nested.tree) {
+				if (e.type === 'blob' && e.sha) files.set(`themes/trotter/${e.path}`, { sha: e.sha, repo: github.themeRepo });
 			}
 			return files;
 		});

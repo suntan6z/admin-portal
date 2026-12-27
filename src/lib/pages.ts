@@ -5,7 +5,7 @@
  * read through here.
  *
  * Unlike articles these are hand-built HTML (goldmark passes it through), with
- * the site's own classes and, on Contact, the form static/js/main.js drives.
+ * the site's own classes and, on Contact, the form themes/trotter/static/js/main.js drives.
  * So they are edited on the rendered page (page-blocks.ts says how an edit maps
  * back to the source), or as source in the HTML view, never through the visual
  * Markdown editor, and saving checks the two things raw HTML most easily
@@ -44,7 +44,7 @@ export const DESCRIPTION_MIN = 120;
 export const DESCRIPTION_MAX = 160;
 
 /**
- * Elements static/js/main.js reaches for by id on the contact page. Without
+ * Elements themes/trotter/static/js/main.js reaches for by id on the contact page. Without
  * one, sending throws before the message leaves — which is exactly how the
  * French and Italian forms broke when the honeypot was added in English only.
  */

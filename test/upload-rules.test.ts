@@ -71,7 +71,7 @@ describe('where a save may write', () => {
 	});
 
 	test('code, traversal and odd paths are refused', () => {
-		for (const p of ['layouts/index.html', 'admin/src/hooks.server.ts', '.github/workflows/x.yml', 'functions/contact.js',
+		for (const p of ['layouts/index.html', 'themes/trotter/layouts/index.html', 'admin/src/hooks.server.ts', '.github/workflows/x.yml', 'functions/contact.js',
 			'statichost.yml', 'content/../layouts/x.html', 'content/blog/../../admin/x', '/etc/passwd', 'content//x.md',
 			'content/./x.md', 'content\\x.md', '', 'hugo.toml/x', 'contentx/a.md']) {
 			assert.equal(isWritablePath(p), false, p);

@@ -25,7 +25,7 @@ export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const redirectPath = (oldSlug: string, lang: Lang) => `content/redirects/blog-${oldSlug}-${lang}.md`;
 
 export function redirectStub(oldSlug: string, newSlug: string, lang: Lang): string {
-	// Mirrors layouts/redirect/single.html's contract: `url` forces this exact
+	// Mirrors themes/trotter/layouts/redirect/single.html's contract: `url` forces this exact
 	// path (bypassing language prefixing), `redirect_to` is where it goes, and
 	// build.list keeps it out of the sitemap and the search index.
 	return [

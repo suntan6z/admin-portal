@@ -79,7 +79,7 @@
 	:global(::selection) { background: var(--accent); color: var(--accent-foreground); }
 	:global(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
 
-	/* Components mirrored from static/css/main.css, so the portal shares the
+	/* Components mirrored from themes/trotter/static/css/main.css, so the portal shares the
 	   site's shapes as well as its colours. */
 	/* One button vocabulary. A screen has a single .btn-primary, named for what
 	   it does ("Publish", "Send to 3 people"); everything else is quieter. */

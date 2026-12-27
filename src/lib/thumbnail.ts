@@ -2,7 +2,7 @@
  * The image an article is shown with: its featured_image, else the first image
  * in its body.
  *
- * The site decides this in layouts/partials/resolve-thumb.html for the homepage,
+ * The site decides this in themes/trotter/layouts/partials/resolve-thumb.html for the homepage,
  * the blog listing and social cards. This is the same rule for the portal: the
  * editor marks that image, and a newsletter carries the picture the site shows.
  *

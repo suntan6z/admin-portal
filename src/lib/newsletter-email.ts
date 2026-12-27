@@ -76,7 +76,7 @@ function paragraphs(text: string, style: string): string {
 }
 
 export function buildBroadcastHtml(input: BroadcastInput): string {
-	// The site's tokens (static/css/main.css), as hex: email clients ignore
+	// The site's tokens (themes/trotter/static/css/main.css), as hex: email clients ignore
 	// CSS variables and most of hsl(). The same card as the welcome and confirmation
 	// emails (functions/templates/): a table, because Apple Mail and Outlook ignore
 	// `margin: 0 auto` on a div and put an inline image on its own line.

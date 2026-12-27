@@ -186,7 +186,7 @@ describe('empty front matter', () => {
 		fm.set('title', 'New');
 		fm.set('date', '2026-09-11');
 		const out = fm.setBody('\nBody.\n').serialize();
-		// Mirrors layouts/partials/auto-untranslated-pages.html.
+		// Mirrors themes/trotter/layouts/partials/auto-untranslated-pages.html.
 		assert.match(out, /^---\n[\s\S]*?\n---/);
 		assert.equal(out.startsWith('---\n'), true);
 		assert.equal(FrontMatter.parse(out).get('title'), 'New');

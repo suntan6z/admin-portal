@@ -194,8 +194,8 @@
 		<details><summary>How to connect</summary>
 		<ol>
 			<li>Use the same API key the contact form already uses, from <a href="https://resend.com/api-keys" target="_blank" rel="noreferrer">resend.com/api-keys</a>.</li>
-			<li>Add it to <code>admin/.env</code> as <code>RESEND_API_KEY=…</code>.</li>
-			<li>Run <code>cd admin && ./scripts/create-container.sh</code>.</li>
+			<li>Add it to <code>.env</code> as <code>RESEND_API_KEY=…</code>.</li>
+			<li>Run <code>./scripts/create-container.sh</code>.</li>
 		</ol>
 		</details>
 	</section>

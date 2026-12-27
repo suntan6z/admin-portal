@@ -5,7 +5,7 @@
  * intro, one row per thing going on (a logo, a link, a label and a line of
  * text) and an archive of the years before. Every language sits side by side
  * in the same file, so a logo, a link or a year is set once and the three
- * versions cannot drift apart. layouts/now/single.html renders it; the
+ * versions cannot drift apart. themes/trotter/layouts/now/single.html renders it; the
  * template's header comment and this file describe the same shape — change
  * one, change the other.
  *
@@ -16,7 +16,7 @@ import { LANGS, type Lang } from './pages.ts';
 
 export const NOW_DIR = 'content/now';
 export const NOW_JSON = `${NOW_DIR}/now.json`;
-/** The icon set, shared with the site's partial (layouts/partials/now-icon.html). */
+/** The icon set, shared with the site's partial (themes/trotter/layouts/partials/now-icon.html). */
 export const NOW_ICONS = 'data/now_icons.json';
 
 /** One piece of text in every language. Empty means "same as the English" on the site. */

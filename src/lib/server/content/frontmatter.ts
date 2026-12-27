@@ -2,7 +2,7 @@
  * Line-preserving YAML front-matter editor for the Hugo content bundles.
  *
  * This is deliberately NOT a general YAML library. It exists because
- * layouts/partials/auto-untranslated-pages.html parses front matter with the
+ * themes/trotter/layouts/partials/auto-untranslated-pages.html parses front matter with the
  * regex `(?s)\A---\n(.*?)\n---` and hands the result to transform.Unmarshal:
  * if a file we write drifts even slightly (a CRLF, a BOM, a leading blank
  * line), Hugo stops synthesising the FR/IT placeholder pages for that bundle
@@ -55,7 +55,7 @@ export const POST_ORDER = [
 /** Keys written as bare YAML scalars rather than quoted strings. */
 const BARE_KEYS = new Set(['date', 'lastmod', 'draft', 'untranslated']);
 
-/** The closed category enum. Also mirrored in i18n/*.toml and layouts/blog/list.html. */
+/** The closed category enum. Also mirrored in i18n/*.toml and themes/trotter/layouts/blog/list.html. */
 export const CATEGORIES = ['Technology', 'Cybersecurity', 'Personal', 'Erasmus+'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
