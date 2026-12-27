@@ -20,7 +20,14 @@ jobs:
         with:
           repository: suntan6z/hugo-site
           path: site
-          submodules: true
+          submodules: recursive
+      # hugo-site on GitHub may not yet carry the theme submodule.
+      - name: Theme files
+        run: |
+          if [ ! -f site/themes/hugo-theme/static/css/main.css ]; then
+            rm -rf site/themes/hugo-theme
+            git clone --depth 1 https://github.com/suntan6z/hugo-theme.git site/themes/hugo-theme
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
