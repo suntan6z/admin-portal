@@ -30,7 +30,7 @@ describe('the real pages', () => {
 	});
 
 	test('every id the list names is one static/js/main.js actually uses', () => {
-		const js = fs.readFileSync(path.join(REPO, 'themes', 'hugo-theme', 'static', 'js', 'main.js'), 'utf8');
+		const js = fs.readFileSync(path.join(REPO, 'themes', 'trotter', 'static', 'js', 'main.js'), 'utf8');
 		for (const id of CONTACT_IDS) assert.ok(js.includes(`'${id}'`), id);
 	});
 

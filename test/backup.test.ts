@@ -4,10 +4,10 @@ import { backupLinks, aboutSize, readRepoFacts } from '../src/lib/server/content
 
 describe('where the backup is', () => {
 	test('the zip of the branch, the repository page and a clone command, from the owner and name', () => {
-		assert.deepEqual(backupLinks('suntan6z', 'hugo-site'), {
-			zip: 'https://github.com/suntan6z/hugo-site/archive/refs/heads/main.zip',
-			repo: 'https://github.com/suntan6z/hugo-site',
-			clone: 'git clone https://github.com/suntan6z/hugo-site.git'
+		assert.deepEqual(backupLinks('suntan6z', 'personal-site'), {
+			zip: 'https://github.com/suntan6z/personal-site/archive/refs/heads/main.zip',
+			repo: 'https://github.com/suntan6z/personal-site',
+			clone: 'git clone https://github.com/suntan6z/personal-site.git'
 		});
 	});
 

@@ -71,12 +71,12 @@ export function describeFile(path: string): UsedBy {
 		const name = m[1];
 		return { label: `${name === 'privacy-policy' ? 'Privacy policy' : name[0].toUpperCase() + name.slice(1)} page`, href: `/pages/${name}` };
 	}
-	const layoutPath = path.replace(/^themes\/hugo-theme\//, '');
+	const layoutPath = path.replace(/^themes\/trotter\//, '');
 	if ((m = /^layouts\/partials\/([a-z-]+)\.html$/.exec(layoutPath))) return { label: `${m[1][0].toUpperCase()}${m[1].slice(1).replace(/-/g, ' ')} (every page)` };
 	if (layoutPath === 'layouts/index.html') return { label: 'Homepage' };
 	if (layoutPath.startsWith('layouts/')) return { label: 'Site layout' };
-	if (path === 'themes/hugo-theme/static/css/main.css' || path === 'static/css/main.css') return { label: 'Stylesheet' };
-	if (path === 'themes/hugo-theme/static/js/main.js' || path === 'static/js/main.js') return { label: 'Site script' };
+	if (path === 'themes/trotter/static/css/main.css' || path === 'static/css/main.css') return { label: 'Stylesheet' };
+	if (path === 'themes/trotter/static/js/main.js' || path === 'static/js/main.js') return { label: 'Site script' };
 	if (path === 'hugo.toml') return { label: 'Site settings' };
 	return { label: path };
 }

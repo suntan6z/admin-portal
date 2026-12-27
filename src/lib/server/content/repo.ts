@@ -239,7 +239,7 @@ class GitHubRepo implements Repo {
 				r.tree.filter((e) => e.type === 'blob' && e.sha).map((e) => [e.path, { sha: e.sha as string, repo: github.repo }])
 			);
 			// Theme files live in a submodule, so the site tree only has a gitlink.
-			const theme = r.tree.find((e) => e.path === 'themes/hugo-theme' && e.type === 'commit' && e.sha);
+			const theme = r.tree.find((e) => e.path === 'themes/trotter' && e.type === 'commit' && e.sha);
 			if (theme?.sha) {
 				const nested = await gh<{ tree: TreeEntry[]; truncated: boolean }>(
 					'GET',
@@ -249,7 +249,7 @@ class GitHubRepo implements Repo {
 					throw new Error('theme git tree response was truncated');
 				}
 				for (const e of nested.tree) {
-					if (e.type === 'blob' && e.sha) files.set(`themes/hugo-theme/${e.path}`, { sha: e.sha, repo: github.themeRepo });
+					if (e.type === 'blob' && e.sha) files.set(`themes/trotter/${e.path}`, { sha: e.sha, repo: github.themeRepo });
 				}
 			}
 			return files;

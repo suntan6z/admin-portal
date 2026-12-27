@@ -1,5 +1,5 @@
 # Build context is this repository. The portal derives its fonts, logo and
-# colour tokens from the site (scripts/sync-brand.mjs), so CI checks hugo-site
+# colour tokens from the site (scripts/sync-brand.mjs), so CI checks personal-site
 # out into ./site before the build. Dockerfile.dockerignore allow-lists only
 # what is needed.
 

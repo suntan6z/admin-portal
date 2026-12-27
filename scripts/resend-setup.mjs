@@ -102,7 +102,7 @@ async function main() {
 		console.log(`  ${lang.toUpperCase()}  ${p.name}: ${live} subscribed, ${rows.length - live} unsubscribed${page.has_more ? ' (first 100 shown)' : ''}`);
 	}
 
-	console.log('\nPut these in .env and the portal container (create-container.sh), and in hugo-site functions/.env;');
+	console.log('\nPut these in .env and the portal container (create-container.sh), and in personal-site functions/.env;');
 	console.log('for CI, set them as repository variables:\n');
 	for (const { lang } of LISTS) if (plan[lang].id) console.log(`  RESEND_SEGMENT_${lang.toUpperCase()}=${plan[lang].id}`);
 	console.log('');

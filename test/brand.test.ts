@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildBrandCss, buildSiteCss, extractBlock, extractFontFaces } from '../scripts/sync-brand.mjs';
 import { SITE as REPO } from './site.ts';
-const siteCss = fs.readFileSync(path.join(REPO, 'themes', 'hugo-theme', 'static', 'css', 'main.css'), 'utf8');
+const siteCss = fs.readFileSync(path.join(REPO, 'themes', 'trotter', 'static', 'css', 'main.css'), 'utf8');
 const tokens = (block: string) =>
 	Object.fromEntries([...block.matchAll(/(--[a-z-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 
@@ -43,7 +43,7 @@ describe('brand tokens are derived from the site, not copied', () => {
 	test('every referenced font file actually exists in the site', () => {
 		const refs = [...out.matchAll(/url\(\/brand\/fonts\/([^)]+)\)/g)].map((m) => m[1]);
 		for (const f of new Set(refs)) {
-			assert.ok(fs.existsSync(path.join(REPO, 'themes', 'hugo-theme', 'static', 'fonts', f)), `missing font ${f}`);
+			assert.ok(fs.existsSync(path.join(REPO, 'themes', 'trotter', 'static', 'fonts', f)), `missing font ${f}`);
 		}
 	});
 });

@@ -18,7 +18,7 @@ const IMAGE_ROOTS = ['content/blog', 'content/gallery', 'content/now', 'static/i
 async function corpus(): Promise<TextFile[]> {
 	const [content, layouts, blog] = await Promise.all([
 		repo.listTree('content'),
-		repo.listTree('themes/hugo-theme/layouts'),
+		repo.listTree('themes/trotter/layouts'),
 		repo.listTree('content/blog')
 	]);
 	const paths = new Set<string>([
@@ -26,8 +26,8 @@ async function corpus(): Promise<TextFile[]> {
 		...blog.filter((p) => /\.md$/.test(p)),
 		'content/now/now.json',
 		...layouts.filter((p) => /\.(html|xml|json)$/.test(p)),
-		'themes/hugo-theme/static/css/main.css',
-		'themes/hugo-theme/static/js/main.js',
+		'themes/trotter/static/css/main.css',
+		'themes/trotter/static/js/main.js',
 		'hugo.toml'
 	]);
 	const read = await mapLimit([...paths], 8, async (p) => ({ path: p, text: (await repo.readText(p)) ?? '' }));

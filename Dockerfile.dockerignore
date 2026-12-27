@@ -8,8 +8,8 @@
 !svelte.config.js
 !vite.config.ts
 !tsconfig.json
-!site/themes/hugo-theme/static/css/main.css
-!site/themes/hugo-theme/static/fonts/
+!site/themes/trotter/static/css/main.css
+!site/themes/trotter/static/fonts/
 !site/static/img/logo.svg
 !site/static/img/favicon.svg
 !site/static/img/favicon.png

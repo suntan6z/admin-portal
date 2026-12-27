@@ -13,7 +13,7 @@ never touches StaticHost.
 | Endpoint | `https://loconsoleadmin46c00049-admin.functions.fnc.fr-par.scw.cloud` |
 | Registry namespace | `loconsole-admin` (private) |
 | Object Storage bucket | `loconsole-admin-state` (private) |
-| GitHub App | `loconsole-admin-portal`, `contents:write` + `metadata:read`, `suntan6z/hugo-site` only |
+| GitHub App | `loconsole-admin-portal`, `contents:write` + `metadata:read`, `suntan6z/personal-site` only |
 | IAM application | `loconsole-admin-portal` — the container's storage key, Object Storage objects only |
 | Billing budget | €1 a month, emailing the account address when reached (`scw billing budget list`) |
 
@@ -48,7 +48,7 @@ Three places, deliberately:
 - **The Scaleway container's secret environment** — set once by
   `scripts/create-container.sh`, which reads `.env`.
 - **GitHub Actions secrets** — only `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`,
-  `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_DEFAULT_PROJECT_ID`. Copy them from the hugo-site repository secrets.
+  `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_DEFAULT_PROJECT_ID`. Copy them from the personal-site repository secrets.
   CI can push an image and swap it in; it never sees the
   GitHub App key, the session secret or the bootstrap token.
 
@@ -56,7 +56,7 @@ Three places, deliberately:
 
 Push to `main` in this repository. `.github/workflows/deploy.yml`
 runs the test suite, builds the image, pushes it, and points the container at
-the new tag. The front-matter round-trip suite checks out `hugo-site` and reads
+the new tag. The front-matter round-trip suite checks out `personal-site` and reads
 the real `content/blog` and `content/gallery`, so a serializer regression fails
 the deploy rather than shipping and silently breaking Hugo's FR/IT placeholder
 pages. A portal-only push no longer rebuilds the public site.

@@ -41,7 +41,7 @@ describe('the real Now page', () => {
 	});
 
 	test('the template and the portal describe the same fields', () => {
-		const tpl = read('themes/hugo-theme/layouts/now/single.html');
+		const tpl = read('themes/trotter/layouts/now/single.html');
 		for (const key of ['updated', 'cover', 'intro', 'items', 'archive', '.logo', '.url', '.label', '.text', '.year', '.note', '.position', '.alt']) {
 			assert.ok(tpl.includes(key), key);
 		}

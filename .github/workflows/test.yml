@@ -1,6 +1,6 @@
 name: Test
 
-# The front-matter round-trip suite reads the real hugo-site content, so a
+# The front-matter round-trip suite reads the real personal-site content, so a
 # content change on the site can break it too. This workflow runs on portal
 # pushes; the site repo can call it after content changes if that coverage
 # is wanted there as well.
@@ -18,15 +18,17 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
-          repository: suntan6z/hugo-site
+          repository: suntan6z/personal-site
           path: site
           submodules: recursive
-      # hugo-site on GitHub may not yet carry the theme submodule.
+      # personal-site on GitHub may not yet carry the theme submodule.
       - name: Theme files
         run: |
-          if [ ! -f site/themes/hugo-theme/static/css/main.css ]; then
-            rm -rf site/themes/hugo-theme
-            git clone --depth 1 https://github.com/suntan6z/hugo-theme.git site/themes/hugo-theme
+          if [ ! -f site/themes/trotter/static/css/main.css ]; then
+            rm -rf site/themes/trotter
+            # personal-site still uses the theme commit from before the public Trotter rename.
+            git clone https://github.com/suntan6z/trotter.git site/themes/trotter
+            git -C site/themes/trotter checkout --detach 66bf2fb8a3089c3e1a09794971c603dcbf755176
           fi
       - uses: actions/setup-node@v7
         with:

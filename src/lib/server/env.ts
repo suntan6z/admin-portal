@@ -7,7 +7,7 @@ import { resolveSiteRoot } from './site-root.ts';
  * The portal runs in one of two modes.
  *
  *   local  — no GitHub App configured. Content is read from and written to the
- *            working copy on disk (sibling hugo-site), state lives under .state.
+ *            working copy on disk (sibling personal-site), state lives under .state.
  *            This is what `npm run dev` uses, and it means the whole portal is
  *            exercisable before any cloud resource exists.
  *   github — the deployed mode. Content is read and written through the GitHub
@@ -41,7 +41,7 @@ export const IS_LOCAL = MODE === 'local';
 /**
  * Absolute path to the Hugo site root (the repo containing content/).
  *
- * Defaults to the sibling hugo-site checkout. npm runs the portal scripts
+ * Defaults to the sibling personal-site checkout. npm runs the portal scripts
  * from the portal repo root, both under `vite dev` and `node build`. A path
  * derived from import.meta.url would be wrong once the code is bundled into
  * build/, which is exactly how the integration tests run it.
@@ -63,8 +63,8 @@ export const github = {
 		return Buffer.from(required('GH_PRIVATE_KEY_B64'), 'base64').toString('utf8');
 	},
 	owner: optional('GH_OWNER', 'suntan6z'),
-	repo: optional('GH_REPO', 'hugo-site'),
-	themeRepo: optional('GH_THEME_REPO', 'hugo-theme'),
+	repo: optional('GH_REPO', 'personal-site'),
+	themeRepo: optional('GH_THEME_REPO', 'trotter'),
 	branch: optional('GH_BRANCH', 'main')
 };
 

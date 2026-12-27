@@ -1,13 +1,13 @@
-# hugo-admin
+# admin-portal
 
 Admin portal for [lorenzo.loconsole.eu](https://lorenzo.loconsole.eu), live at [admin.loconsole.eu](https://admin.loconsole.eu).
 
-It writes to the [hugo-site](https://github.com/suntan6z/hugo-site) repository. Local mode edits a sibling checkout of that repo.
+It writes to the [personal-site](https://github.com/suntan6z/personal-site) repository. Local mode edits a sibling checkout of that repo.
 
 ```bash
 # expected layout
-#   github/hugo-admin
-#   github/hugo-site   (with themes/hugo-theme checked out)
+#   github/admin-portal
+#   github/personal-site   (with themes/trotter checked out)
 
 npm install
 npm run dev        # http://localhost:5180
