@@ -1,0 +1,99 @@
+name: Deploy
+
+# StaticHost builds the Hugo site independently and is untouched by this.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  REGISTRY: rg.fr-par.scw.cloud/loconsole-admin
+  IMAGE: admin
+  SCW_NAMESPACE: loconsole-admin
+  SCW_CONTAINER: admin
+  SCW_REGION: fr-par
+
+concurrency:
+  group: deploy-admin
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: suntan6z/hugo-site
+          path: site
+          submodules: true
+
+      - name: Log in to Scaleway Container Registry
+        run: echo "${{ secrets.SCW_SECRET_KEY }}" | docker login "$REGISTRY" -u nologin --password-stdin
+
+      - name: Build and push
+        run: |
+          TAG="${GITHUB_SHA::12}"
+          docker build -t "$REGISTRY/$IMAGE:$TAG" -t "$REGISTRY/$IMAGE:latest" .
+          docker push "$REGISTRY/$IMAGE:$TAG"
+          docker push "$REGISTRY/$IMAGE:latest"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Install Scaleway CLI
+        env:
+          SCW_VERSION: "2.65.1"
+          SCW_SHA256: "b9ced8bc52c27baba76136a24e65a5e0abd53e9499edf02226513977d45da503"
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o scw \
+            "https://github.com/scaleway/scaleway-cli/releases/download/v${SCW_VERSION}/scaleway-cli_${SCW_VERSION}_linux_amd64"
+          echo "${SCW_SHA256}  scw" | sha256sum -c -
+          sudo install -m 0755 scw /usr/local/bin/scw
+          scw version
+
+      - name: Point the container at the new image
+        env:
+          SCW_ACCESS_KEY: ${{ secrets.SCW_ACCESS_KEY }}
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          SCW_DEFAULT_ORGANIZATION_ID: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
+          SCW_DEFAULT_PROJECT_ID: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          NS_ID=$(scw container namespace list region="$SCW_REGION" -o json \
+            | jq -r --arg n "$SCW_NAMESPACE" '.[] | select(.name==$n) | .id')
+          if [ -z "$NS_ID" ]; then
+            echo "::error::namespace $SCW_NAMESPACE not found in $SCW_REGION"; exit 1
+          fi
+
+          C_ID=$(scw container container list namespace-id="$NS_ID" region="$SCW_REGION" -o json \
+            | jq -r --arg n "$SCW_CONTAINER" '.[] | select(.name==$n) | .id')
+          if [ -z "$C_ID" ]; then
+            echo "::error::container $SCW_CONTAINER does not exist yet."
+            echo "::error::Its environment holds the app secrets and is created once by hand,"
+            echo "::error::so CI never needs them. See DEPLOY.md."
+            exit 1
+          fi
+
+          scw container container update "$C_ID" region="$SCW_REGION" \
+            image="$REGISTRY/$IMAGE:$TAG"
+
+          RUNNING=$(scw container container get "$C_ID" region="$SCW_REGION" -o json | jq -r '.image')
+          echo "container image is now: $RUNNING"
+          case "$RUNNING" in
+            *":$TAG") ;;
+            *) echo "::error::image did not change (still $RUNNING)"; exit 1 ;;
+          esac
+
+          for i in $(seq 1 30); do
+            STATUS=$(scw container container get "$C_ID" region="$SCW_REGION" -o json | jq -r '.status')
+            echo "status: $STATUS"
+            case "$STATUS" in
+              ready) echo "deployed $TAG"; exit 0 ;;
+              error) scw container container get "$C_ID" region="$SCW_REGION" -o json | jq -r '.error_message'; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::timed out waiting for the container to become ready"; exit 1

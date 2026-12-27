@@ -1,0 +1,12 @@
+node_modules/
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example
+.state/
+static/brand/
+src/lib/brand/brand.css
+src/lib/brand/site.css
+site/
+**/.DS_Store

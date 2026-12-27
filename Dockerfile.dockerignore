@@ -1,0 +1,25 @@
+# Allow-list: ignore everything, then admit only what the build reads.
+*
+!package.json
+!package-lock.json
+!src/
+!static/
+!scripts/
+!svelte.config.js
+!vite.config.ts
+!tsconfig.json
+!site/themes/hugo-theme/static/css/main.css
+!site/themes/hugo-theme/static/fonts/
+!site/static/img/logo.svg
+!site/static/img/favicon.svg
+!site/static/img/favicon.png
+!site/static/img/favicon.ico
+
+node_modules
+build
+.svelte-kit
+.state
+.env
+.env.*
+static/brand
+test

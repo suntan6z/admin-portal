@@ -1,0 +1,39 @@
+name: Test
+
+# The front-matter round-trip suite reads the real hugo-site content, so a
+# content change on the site can break it too. This workflow runs on portal
+# pushes; the site repo can call it after content changes if that coverage
+# is wanted there as well.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: suntan6z/hugo-site
+          path: site
+          submodules: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Type check
+        env:
+          SITE_ROOT: ${{ github.workspace }}/site
+        run: npm run check
+      - name: Unit tests
+        env:
+          SITE_ROOT: ${{ github.workspace }}/site
+        run: npm test
+      - name: Integration tests
+        env:
+          SITE_ROOT: ${{ github.workspace }}/site
+        run: npm run test:integration
